@@ -429,7 +429,7 @@ deps = {
   },
 
   'third_party/directx-shader-compiler/src': {
-    'url': '{chromium_git}/external/github.com/microsoft/DirectXShaderCompiler@b3b126afce51d2356dad02afa3683ea8c229fd76',
+    'url': '{chromium_git}/external/github.com/microsoft/DirectXShaderCompiler@08994f26f78a49a5a293027c5a07bedd9b6f0ea6',
   },
 
   'third_party/directx-headers/src': {
