@@ -239,6 +239,7 @@ enum class Toggle {
     D3D12DisableRelaxedBufferTextureCopyAlignmentForCompressedFormats,
     GLLimitTextureImageUnitsTo13,
     MetalPolyfillExtractBits,
+    VulkanGuardSampleRateFragmentShaders,
 
     EnumCount,
     InvalidEnum = EnumCount,
