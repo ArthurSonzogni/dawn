@@ -236,6 +236,7 @@ enum class Toggle {
     LimitMaxTextureBytesTo1MB,
     GLLimitTextureImageUnitsTo13,
     MetalPolyfillExtractBits,
+    VulkanGuardSampleRateFragmentShaders,
 
     EnumCount,
     InvalidEnum = EnumCount,
