@@ -235,6 +235,7 @@ enum class Toggle {
     VulkanRelaxMaxInterStageShaderVariables,
     Limit3DTexturePotFootprintTo4GB,
     MetalPolyfillExtractBits,
+    VulkanGuardSampleRateFragmentShaders,
 
     EnumCount,
     InvalidEnum = EnumCount,

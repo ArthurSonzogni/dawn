@@ -57,6 +57,8 @@ struct ShaderIOConfig {
     std::optional<uint32_t> polyfill_pixel_center = std::nullopt;
     /// true if the framebuffer fetch should be multisampled
     bool multisampled_framebuffer_fetch = false;
+    /// true if sample-rate fragment shader entry points should be wrapped in a sample_index branch
+    bool guard_sample_rate_fragment_shaders = false;
 };
 
 /// ShaderIO is a transform that moves each entry point function's parameters and return value to

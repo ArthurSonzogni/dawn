@@ -977,6 +977,11 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "Use the full polyfill for extractBits() instead of clamping to work around an Apple Metal "
       "compiler bug.",
       "https://crbug.com/587021111", ToggleStage::Device}},
+    {Toggle::VulkanGuardSampleRateFragmentShaders,
+     {"vulkan_guard_sample_rate_fragment_shaders",
+      "Wrap sample-rate fragment shader entry points in a sample_index branch to work around a "
+      "sample-rate splitting bug in Imagination/PowerVR drivers.",
+      "https://crbug.com/589728740", ToggleStage::Device}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};
