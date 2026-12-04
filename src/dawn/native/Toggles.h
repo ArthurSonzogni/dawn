@@ -241,6 +241,7 @@ enum class Toggle {
     GLLimitTextureImageUnitsTo13,
     MetalPolyfillExtractBits,
     VulkanGuardSampleRateFragmentShaders,
+    VulkanPolyfillNestedAggregateConstruct,
 
     EnumCount,
     InvalidEnum = EnumCount,
