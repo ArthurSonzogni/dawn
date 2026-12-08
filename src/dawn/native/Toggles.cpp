@@ -1006,6 +1006,11 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "emitting OpCompositeConstruct. Works around a shader compiler bug in Qualcomm's "
       "proprietary Adreno Vulkan driver.",
       "https://crbug.com/590811404", ToggleStage::Device}},
+    {Toggle::PolyfillPow,
+     {"polyfill_pow",
+      "Polyfill pow(x, y) with exp2(y * log2(x)). Works around a shader compiler bug in "
+      "Qualcomm's proprietary Adreno driver.",
+      "https://crbug.com/592333142", ToggleStage::Device}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};

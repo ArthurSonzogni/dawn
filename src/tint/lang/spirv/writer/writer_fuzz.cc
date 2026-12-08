@@ -93,6 +93,7 @@ struct FuzzedOptions {
     bool guard_sample_rate_fragment_shaders;
     bool polyfill_bool_vec_dynamic_load;
     bool polyfill_nested_aggregate_construct;
+    bool polyfill_pow;
 
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(FuzzedOptions,
@@ -135,7 +136,8 @@ struct FuzzedOptions {
                  polyfill_bool_vec_dynamic_store,
                  guard_sample_rate_fragment_shaders,
                  polyfill_bool_vec_dynamic_load,
-                 polyfill_nested_aggregate_construct);
+                 polyfill_nested_aggregate_construct,
+                 polyfill_pow);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
 };
 
@@ -375,6 +377,7 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
         fuzzed_options.guard_sample_rate_fragment_shaders;
     options.workarounds.polyfill_nested_aggregate_construct =
         fuzzed_options.polyfill_nested_aggregate_construct;
+    options.workarounds.polyfill_pow = fuzzed_options.polyfill_pow;
     options.multisampled_framebuffer_fetch = fuzzed_options.multisampled_framebuffer_fetch;
 
     TINT_CHECK_RESULT_UNWRAP(output, Generate(module, options));

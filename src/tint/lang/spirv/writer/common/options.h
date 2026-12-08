@@ -167,6 +167,10 @@ struct Options {
         /// Works around a shader compiler bug in Qualcomm's proprietary Adreno driver.
         bool polyfill_nested_aggregate_construct = false;
 
+        /// Set to `true` to polyfill `pow(x, y)` with `exp2(y * log2(x))`.
+        /// Works around a shader compiler bug in Qualcomm's proprietary Adreno driver.
+        bool polyfill_pow = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -188,7 +192,8 @@ struct Options {
                      polyfill_bool_vec_dynamic_load,
                      polyfill_bool_vec_dynamic_store,
                      guard_sample_rate_fragment_shaders,
-                     polyfill_nested_aggregate_construct);
+                     polyfill_nested_aggregate_construct,
+                     polyfill_pow);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.
