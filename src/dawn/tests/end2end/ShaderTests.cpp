@@ -4083,6 +4083,29 @@ fn main(inp : In) {
     queue.Submit(1, &commands);
 }
 
+// Regression test for crbug.com/592333142.
+TEST_P(ShaderTests, PowZeroStepConstantFolding) {
+    std::string shader = R"(
+@compute @workgroup_size(1)
+fn main() {
+    let zero = 0i;
+    let p = pow(f32(zero), f32(zero));
+    let q = pow(f32(zero), 2.0);
+    let m = step(p, q);
+}
+)";
+
+    wgpu::ComputePipeline pipeline = CreateComputePipeline(shader, "main");
+
+    wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
+    wgpu::ComputePassEncoder pass = encoder.BeginComputePass();
+    pass.SetPipeline(pipeline);
+    pass.DispatchWorkgroups(1);
+    pass.End();
+    wgpu::CommandBuffer commands = encoder.Finish();
+    queue.Submit(1, &commands);
+}
+
 DAWN_INSTANTIATE_TEST(ShaderTests,
                       D3D11Backend(),
                       D3D12Backend(),

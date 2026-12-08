@@ -367,6 +367,7 @@ ResultOrUnknownError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpi
         GetDevice()->IsToggleEnabled(Toggle::PolyfillBoolVecDynamicStore);
     req.tintOptions.workarounds.polyfill_nested_aggregate_construct =
         GetDevice()->IsToggleEnabled(Toggle::VulkanPolyfillNestedAggregateConstruct);
+    req.tintOptions.workarounds.polyfill_pow = GetDevice()->IsToggleEnabled(Toggle::PolyfillPow);
 
     // Pass matrices to user functions by pointer on Qualcomm devices to workaround a known bug.
     // See crbug.com/tint/2045.

@@ -242,6 +242,7 @@ enum class Toggle {
     MetalPolyfillExtractBits,
     VulkanGuardSampleRateFragmentShaders,
     VulkanPolyfillNestedAggregateConstruct,
+    PolyfillPow,
 
     EnumCount,
     InvalidEnum = EnumCount,
