@@ -229,6 +229,7 @@ enum class Toggle {
     IgnoreImportedAHardwareBufferVulkanImageSize,
     GLAllowContextOnMultiThreads,
     GLDefer,
+    VulkanDisguiseTransposeMatrixMultiply,
     DisableTransientAttachment,
     AutoMapBackendBuffer,
     PolyfillBoolVecDynamicLoad,
