@@ -437,6 +437,7 @@ ResultOrUnknownError<std::string> ShaderModule::CompileShader(
         GetDevice()->IsToggleEnabled(Toggle::PolyfillPackUnpack4x8Norm);
     req.tintOptions.workarounds.polyfill_bool_vec_dynamic_load =
         GetDevice()->IsToggleEnabled(Toggle::PolyfillBoolVecDynamicLoad);
+    req.tintOptions.workarounds.polyfill_pow = GetDevice()->IsToggleEnabled(Toggle::PolyfillPow);
 
     // If the size or alignment of the vertex and fragment stage immediate variables differ (e.g.,
     // the vertex shader immediates contain a vec4 and the fragment shader do not), the generated
