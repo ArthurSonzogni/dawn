@@ -171,6 +171,9 @@ struct Options {
         /// Works around a shader compiler bug in Qualcomm's proprietary Adreno driver.
         bool polyfill_nested_aggregate_construct = false;
 
+        /// Set to `true` to disguise matrix multiplications with a transposed matrix operand.
+        /// Works around a shader compiler bug in Mesa Vulkan drivers.
+        bool disguise_transpose_matrix_multiply = false;
         /// Set to `true` to polyfill `pow(x, y)` with `exp2(y * log2(x))`.
         /// Works around a shader compiler bug in Qualcomm's proprietary Adreno driver.
         bool polyfill_pow = false;
@@ -198,6 +201,7 @@ struct Options {
                      scalarize_clip_distances,
                      guard_sample_rate_fragment_shaders,
                      polyfill_nested_aggregate_construct,
+                     disguise_transpose_matrix_multiply,
                      polyfill_pow);
     };
 

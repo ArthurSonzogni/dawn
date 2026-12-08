@@ -95,6 +95,7 @@ struct FuzzedOptions {
     bool polyfill_bool_vec_dynamic_load;
     bool guard_sample_rate_fragment_shaders;
     bool polyfill_nested_aggregate_construct;
+    bool disguise_transpose_matrix_multiply;
     bool polyfill_pow;
 
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
@@ -141,6 +142,7 @@ struct FuzzedOptions {
                  polyfill_bool_vec_dynamic_load,
                  guard_sample_rate_fragment_shaders,
                  polyfill_nested_aggregate_construct,
+                 disguise_transpose_matrix_multiply,
                  polyfill_pow);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
 };
@@ -423,6 +425,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
         fuzzed_options.guard_sample_rate_fragment_shaders;
     options.workarounds.polyfill_nested_aggregate_construct =
         fuzzed_options.polyfill_nested_aggregate_construct;
+    options.workarounds.disguise_transpose_matrix_multiply =
+        fuzzed_options.disguise_transpose_matrix_multiply;
     options.workarounds.polyfill_pow = fuzzed_options.polyfill_pow;
     options.multisampled_framebuffer_fetch = fuzzed_options.multisampled_framebuffer_fetch;
 
