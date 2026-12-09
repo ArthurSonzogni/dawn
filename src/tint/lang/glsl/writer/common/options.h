@@ -139,6 +139,25 @@ struct Options {
     /// Copy constructor
     Options(const Options&);
 
+    /// The set of options which control workarounds for driver issues.
+    struct Workarounds {
+        ///////////////////////////////////////////////////////////////////////////////////////////
+        // NOTE: When adding a new option here, it should also be added to the FuzzedOptions     //
+        // structure in writer_fuzz.cc (if fuzzing is desired).                                  //
+        ///////////////////////////////////////////////////////////////////////////////////////////
+
+        /// Set to `true` to reject storage buffers whose estimated serialized member key length
+        /// exceeds 31 bytes to work around buffer truncation and stack buffer overflow bugs in the
+        /// PowerVR GLSL compiler (crbug.com/588864303).
+        bool limit_storage_buffer_key_length = false;
+
+        /// Reflect the fields of this class so that it can be used by tint::ForeachField()
+        TINT_REFLECT(Workarounds, limit_storage_buffer_key_length);
+        TINT_REFLECT_HASH_CODE(Workarounds);
+
+        bool operator==(const Workarounds&) const = default;
+    };
+
     ///////////////////////////////////////////////////////////////////////////////////////////
     // NOTE: When adding a new option here, it should also be added to the FuzzedOptions     //
     // structure in writer_fuzz.cc (if fuzzing is desired).                                  //
@@ -219,6 +238,9 @@ struct Options {
     /// Override substitutions
     SubstituteOverridesConfig substitute_overrides_config{};
 
+    /// Any workarounds to enable/disable.
+    Workarounds workarounds{};
+
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(Options,
                  strip_all_names,
@@ -240,7 +262,8 @@ struct Options {
                  sampler_texture_to_name,
                  placeholder_sampler_bind_point,
                  bindings,
-                 substitute_overrides_config);
+                 substitute_overrides_config,
+                 workarounds);
 };
 
 }  // namespace tint::glsl::writer

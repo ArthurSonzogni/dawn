@@ -236,6 +236,7 @@ enum class Toggle {
     Limit3DTexturePotFootprintTo4GB,
     MetalPolyfillExtractBits,
     VulkanGuardSampleRateFragmentShaders,
+    GLLimitStorageBufferKeyLength,
 
     EnumCount,
     InvalidEnum = EnumCount,

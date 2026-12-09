@@ -982,6 +982,12 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "Wrap sample-rate fragment shader entry points in a sample_index branch to work around a "
       "sample-rate splitting bug in Imagination/PowerVR drivers.",
       "https://crbug.com/589728740", ToggleStage::Device}},
+    {Toggle::GLLimitStorageBufferKeyLength,
+     {"gl_limit_storage_buffer_key_length",
+      "Reject shaders with storage buffer types whose estimated serialized member key length "
+      "exceeds 31 bytes to work around buffer truncation and stack buffer overflow bugs in the "
+      "PowerVR GLSL compiler.",
+      "https://crbug.com/588864303", ToggleStage::Device}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};

@@ -521,6 +521,11 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
     deviceToggles->Default(Toggle::Limit3DTexturePotFootprintTo4GB,
                            mVendorId == gpu_info::kVendorID_ImgTec);
 
+    // (crbug.com/588864303): PowerVR GLSL compiler truncates/overflows fixed-size stack buffers
+    // when deserializing storage buffer types with long internal member keys.
+    deviceToggles->Default(Toggle::GLLimitStorageBufferKeyLength,
+                           mVendorId == gpu_info::kVendorID_ImgTec);
+
     // Enable the integer range analysis for shader robustness by default if the corresponding
     // platform feature is enabled.
     deviceToggles->Default(
