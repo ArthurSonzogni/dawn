@@ -252,6 +252,7 @@ enum class Toggle {
     SpirvFloatControls16bit,
     VulkanPolyfillNestedAggregateConstruct,
     PolyfillPow,
+    GLLimitStorageBufferKeyLength,
 
     EnumCount,
     InvalidEnum = EnumCount,
