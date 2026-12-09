@@ -241,6 +241,7 @@ enum class Toggle {
     VulkanGuardSampleRateFragmentShaders,
     VulkanPolyfillNestedAggregateConstruct,
     PolyfillPow,
+    GLLimitStorageBufferKeyLength,
 
     EnumCount,
     InvalidEnum = EnumCount,
