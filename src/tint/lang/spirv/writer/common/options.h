@@ -171,6 +171,10 @@ struct Options {
         /// Works around a shader compiler bug in Qualcomm's proprietary Adreno driver.
         bool polyfill_pow = false;
 
+        /// Set to `true` to disguise matrix multiplications with a transposed matrix operand.
+        /// Works around a shader compiler bug in Mesa Vulkan drivers.
+        bool disguise_transpose_matrix_multiply = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -193,7 +197,8 @@ struct Options {
                      polyfill_bool_vec_dynamic_store,
                      guard_sample_rate_fragment_shaders,
                      polyfill_nested_aggregate_construct,
-                     polyfill_pow);
+                     polyfill_pow,
+                     disguise_transpose_matrix_multiply);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.

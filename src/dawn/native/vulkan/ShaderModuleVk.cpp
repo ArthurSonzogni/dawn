@@ -369,6 +369,8 @@ ResultOrUnknownError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpi
     req.tintOptions.workarounds.polyfill_nested_aggregate_construct =
         GetDevice()->IsToggleEnabled(Toggle::VulkanPolyfillNestedAggregateConstruct);
     req.tintOptions.workarounds.polyfill_pow = GetDevice()->IsToggleEnabled(Toggle::PolyfillPow);
+    req.tintOptions.workarounds.disguise_transpose_matrix_multiply =
+        GetDevice()->IsToggleEnabled(Toggle::VulkanDisguiseTransposeMatrixMultiply);
 
     // Pass matrices to user functions by pointer on Qualcomm devices to workaround a known bug.
     // See crbug.com/tint/2045.

@@ -45,6 +45,7 @@ cc_library(
   srcs = [
     "builtin_polyfill.cc",
     "case_switch_to_if_else.cc",
+    "disguise_transpose_matrix_multiply.cc",
     "expand_implicit_splats.cc",
     "fork_explicit_layout_types.cc",
     "handle_matrix_arithmetic.cc",
@@ -63,6 +64,7 @@ cc_library(
   hdrs = [
     "builtin_polyfill.h",
     "case_switch_to_if_else.h",
+    "disguise_transpose_matrix_multiply.h",
     "expand_implicit_splats.h",
     "fork_explicit_layout_types.h",
     "handle_matrix_arithmetic.h",
@@ -115,6 +117,7 @@ cc_library(
   srcs = [
     "builtin_polyfill_test.cc",
     "case_switch_to_if_else_test.cc",
+    "disguise_transpose_matrix_multiply_test.cc",
     "expand_implicit_splats_test.cc",
     "fork_explicit_layout_types_test.cc",
     "handle_matrix_arithmetic_test.cc",
