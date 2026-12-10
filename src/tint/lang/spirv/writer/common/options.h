@@ -175,6 +175,11 @@ struct Options {
         /// Works around a shader compiler bug in Mesa Vulkan drivers.
         bool disguise_transpose_matrix_multiply = false;
 
+        /// Set to `true` to always fork non-block structures containing matrices into separate
+        /// explicitly laid out types for host-shareable address spaces.
+        /// Works around a shader compiler bug in Imagination/PowerVR drivers.
+        bool fork_explicit_layout_matrix_structs = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -198,7 +203,8 @@ struct Options {
                      guard_sample_rate_fragment_shaders,
                      polyfill_nested_aggregate_construct,
                      polyfill_pow,
-                     disguise_transpose_matrix_multiply);
+                     disguise_transpose_matrix_multiply,
+                     fork_explicit_layout_matrix_structs);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.

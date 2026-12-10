@@ -96,6 +96,7 @@ struct FuzzedOptions {
     bool polyfill_nested_aggregate_construct;
     bool polyfill_pow;
     bool disguise_transpose_matrix_multiply;
+    bool fork_explicit_layout_matrix_structs;
 
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(FuzzedOptions,
@@ -141,7 +142,8 @@ struct FuzzedOptions {
                  polyfill_bool_vec_dynamic_load,
                  polyfill_nested_aggregate_construct,
                  polyfill_pow,
-                 disguise_transpose_matrix_multiply);
+                 disguise_transpose_matrix_multiply,
+                 fork_explicit_layout_matrix_structs);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
 };
 
@@ -425,6 +427,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     options.workarounds.polyfill_pow = fuzzed_options.polyfill_pow;
     options.workarounds.disguise_transpose_matrix_multiply =
         fuzzed_options.disguise_transpose_matrix_multiply;
+    options.workarounds.fork_explicit_layout_matrix_structs =
+        fuzzed_options.fork_explicit_layout_matrix_structs;
     options.multisampled_framebuffer_fetch = fuzzed_options.multisampled_framebuffer_fetch;
 
     TINT_CHECK_RESULT_UNWRAP(output, Generate(module, options));

@@ -1037,6 +1037,12 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "exceeds 31 bytes to work around buffer truncation and stack buffer overflow bugs in the "
       "PowerVR GLSL compiler.",
       "https://crbug.com/588864303", ToggleStage::Device}},
+    {Toggle::VulkanForkExplicitLayoutMatrixStructs,
+     {"vulkan_fork_explicit_layout_matrix_structs",
+      "Always fork non-block explicit-layout structs containing matrices into separate types for "
+      "host-shareable address spaces to work around a matrix layout bug in Imagination/PowerVR "
+      "drivers.",
+      "https://crbug.com/591192563", ToggleStage::Device}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};
