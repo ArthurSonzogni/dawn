@@ -254,6 +254,7 @@ enum class Toggle {
     PolyfillPow,
     GLLimitStorageBufferKeyLength,
     VulkanForkExplicitLayoutMatrixStructs,
+    VulkanGuardControlFlowConditions,
 
     EnumCount,
     InvalidEnum = EnumCount,
