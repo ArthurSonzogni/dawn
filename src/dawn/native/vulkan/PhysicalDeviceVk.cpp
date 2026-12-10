@@ -1151,6 +1151,12 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
 
         // TODO(https://crbug.com/500417361): Add details once available.
         deviceToggles->Default(Toggle::VulkanSleepAfterLostDeviceWait, true);
+
+        // crbug.com/589368929: Guard dynamic control-flow conditions with a non-constant zero
+        // immediate to work around a use-after-free in Mali's CodeGenPrepare when all incoming
+        // values of a PHI fold to zero.
+        // TODO(https://crbug.com/589368929): Limit this to old drivers once there's a driver fix.
+        deviceToggles->Default(Toggle::VulkanGuardControlFlowConditions, true);
     }
 
     if (IsAndroidSamsung() || IsAndroidQualcomm() || IsAndroidHuawei()) {

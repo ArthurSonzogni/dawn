@@ -401,6 +401,10 @@ MaybeError RenderPipeline::InitializeImpl() {
         mImmediateMask |= GetImmediateBlockBits(offsetof(RenderImmediates, clampFragDepth),
                                                 sizeof(ClampFragDepthArgs));
     }
+    if (GetDevice()->IsToggleEnabled(Toggle::VulkanGuardControlFlowConditions)) {
+        mImmediateMask |= GetImmediateBlockBits(offsetof(RenderImmediates, nonConstantZero),
+                                                sizeof(NonConstantZero));
+    }
 
     if (GetDevice()->NeedsStaticSamplerForExternalTexture() && GetLayout()->HasExternalTextures()) {
         DAWN_ASSERT(!GetLayout()->HasAPIStaticSamplers());

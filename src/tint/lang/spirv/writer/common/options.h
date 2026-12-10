@@ -163,6 +163,10 @@ struct Options {
         /// Works around a shader compiler bug in Imagination/PowerVR drivers.
         bool fork_explicit_layout_matrix_structs = false;
 
+        /// Set to `true` to guard dynamic control-flow conditions (`If`, `BreakIf`, `Switch`)
+        /// with a non-constant zero immediate. Works around a Mali CodeGenPrepare bug.
+        bool guard_control_flow_conditions = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -183,7 +187,8 @@ struct Options {
                      replace_unsigned_compare_zero,
                      polyfill_bool_vec_dynamic_store,
                      guard_sample_rate_fragment_shaders,
-                     fork_explicit_layout_matrix_structs);
+                     fork_explicit_layout_matrix_structs,
+                     guard_control_flow_conditions);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.
@@ -306,6 +311,9 @@ struct Options {
     /// Offsets of the minDepth and maxDepth push constants.
     std::optional<RangeOffsets> depth_range_offsets = std::nullopt;
 
+    /// Offset of the non-constant zero immediate data.
+    std::optional<uint32_t> non_constant_zero_offset = std::nullopt;
+
     /// SPIR-V binary version.
     SpvVersion spirv_version = SpvVersion::kSpv13;
 
@@ -337,6 +345,7 @@ struct Options {
                  workarounds,
                  extensions,
                  depth_range_offsets,
+                 non_constant_zero_offset,
                  spirv_version,
                  resource_table,
                  substitute_overrides_config,
