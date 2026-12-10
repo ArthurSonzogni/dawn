@@ -158,6 +158,11 @@ struct Options {
         /// branch. Works around a sample-rate splitting bug in Imagination/PowerVR drivers.
         bool guard_sample_rate_fragment_shaders = false;
 
+        /// Set to `true` to always fork non-block structures containing matrices into separate
+        /// explicitly laid out types for host-shareable address spaces.
+        /// Works around a shader compiler bug in Imagination/PowerVR drivers.
+        bool fork_explicit_layout_matrix_structs = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -177,7 +182,8 @@ struct Options {
                      replace_workgroup_atomic_store_with_exchange,
                      replace_unsigned_compare_zero,
                      polyfill_bool_vec_dynamic_store,
-                     guard_sample_rate_fragment_shaders);
+                     guard_sample_rate_fragment_shaders,
+                     fork_explicit_layout_matrix_structs);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.

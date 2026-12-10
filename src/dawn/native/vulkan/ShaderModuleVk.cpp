@@ -366,6 +366,8 @@ ResultOrError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpirv(
         GetDevice()->IsToggleEnabled(Toggle::VulkanReplaceUnsignedCompareZero);
     req.tintOptions.workarounds.polyfill_bool_vec_dynamic_store =
         GetDevice()->IsToggleEnabled(Toggle::PolyfillBoolVecDynamicStore);
+    req.tintOptions.workarounds.fork_explicit_layout_matrix_structs =
+        GetDevice()->IsToggleEnabled(Toggle::VulkanForkExplicitLayoutMatrixStructs);
 
     // Pass matrices to user functions by pointer on Qualcomm devices to workaround a known bug.
     // See crbug.com/tint/2045.

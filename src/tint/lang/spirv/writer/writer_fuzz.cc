@@ -91,6 +91,7 @@ struct FuzzedOptions {
     bool replace_unsigned_compare_zero;
     bool polyfill_bool_vec_dynamic_store;
     bool guard_sample_rate_fragment_shaders;
+    bool fork_explicit_layout_matrix_structs;
 
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(FuzzedOptions,
@@ -131,7 +132,8 @@ struct FuzzedOptions {
                  replace_workgroup_atomic_store_with_exchange,
                  replace_unsigned_compare_zero,
                  polyfill_bool_vec_dynamic_store,
-                 guard_sample_rate_fragment_shaders);
+                 guard_sample_rate_fragment_shaders,
+                 fork_explicit_layout_matrix_structs);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
 };
 
@@ -367,6 +369,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
         fuzzed_options.polyfill_bool_vec_dynamic_store;
     options.workarounds.guard_sample_rate_fragment_shaders =
         fuzzed_options.guard_sample_rate_fragment_shaders;
+    options.workarounds.fork_explicit_layout_matrix_structs =
+        fuzzed_options.fork_explicit_layout_matrix_structs;
     options.multisampled_framebuffer_fetch = fuzzed_options.multisampled_framebuffer_fetch;
 
     TINT_CHECK_RESULT_UNWRAP(output, Generate(module, options));

@@ -1109,6 +1109,11 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
         // multisampled sample-rate fragment shaders.
         // TODO(https://crbug.com/589728740): Limit this to old drivers once there's a driver fix.
         deviceToggles->Default(Toggle::VulkanGuardSampleRateFragmentShaders, true);
+
+        // crbug.com/591192563 - Driver SPIR-V compiler mishandles zero matrix constants inside
+        // structs decorated with explicit matrix layout.
+        // TODO(https://crbug.com/591192563): Limit this to old drivers once there's a driver fix.
+        deviceToggles->Default(Toggle::VulkanForkExplicitLayoutMatrixStructs, true);
     }
 
     // AMD Mesa front end optimizer bug for unary negation and abs.
