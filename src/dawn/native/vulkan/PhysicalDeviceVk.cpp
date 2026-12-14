@@ -1145,6 +1145,10 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
         // structs decorated with explicit matrix layout.
         // TODO(https://crbug.com/591192563): Limit this to old drivers once there's a driver fix.
         deviceToggles->Default(Toggle::VulkanForkExplicitLayoutMatrixStructs, true);
+
+        // crbug.com/588514168 - Driver returns wrong values for dynamically indexed reads of
+        // boolean vectors.
+        deviceToggles->Default(Toggle::PolyfillBoolVecDynamicLoad, true);
     }
 
     // AMD Mesa front end optimizer bug for unary negation and abs.
@@ -1301,6 +1305,9 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
     }
 
     if (IsWindows() && gpu_info::IsIntel(GetVendorId())) {
+        // Dynamically indexed reads on boolean vectors return wrong values on Intel Windows Vulkan
+        // (crbug.com/588514168).
+        deviceToggles->Default(Toggle::PolyfillBoolVecDynamicLoad, true);
         // Dynamically indexed stores on boolean vectors cause crashes on Intel Windows Vulkan
         // (crbug.com/556809584).
         deviceToggles->Default(Toggle::PolyfillBoolVecDynamicStore, true);
