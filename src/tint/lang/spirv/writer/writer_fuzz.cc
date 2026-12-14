@@ -98,6 +98,7 @@ struct FuzzedOptions {
     bool scalarize_clip_distances;
     bool polyfill_bool_vec_dynamic_load;
     bool guard_sample_rate_fragment_shaders;
+    bool guard_subgroup_fragment_shaders;
     bool polyfill_nested_aggregate_construct;
     bool disguise_transpose_matrix_multiply;
     bool polyfill_pow;
@@ -148,6 +149,7 @@ struct FuzzedOptions {
                  scalarize_clip_distances,
                  polyfill_bool_vec_dynamic_load,
                  guard_sample_rate_fragment_shaders,
+                 guard_subgroup_fragment_shaders,
                  polyfill_nested_aggregate_construct,
                  disguise_transpose_matrix_multiply,
                  polyfill_pow,
@@ -433,6 +435,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     options.workarounds.scalarize_clip_distances = fuzzed_options.scalarize_clip_distances;
     options.workarounds.guard_sample_rate_fragment_shaders =
         fuzzed_options.guard_sample_rate_fragment_shaders;
+    options.workarounds.guard_subgroup_fragment_shaders =
+        fuzzed_options.guard_subgroup_fragment_shaders;
     options.workarounds.polyfill_nested_aggregate_construct =
         fuzzed_options.polyfill_nested_aggregate_construct;
     options.workarounds.disguise_transpose_matrix_multiply =

@@ -256,6 +256,7 @@ enum class Toggle {
     VulkanForkExplicitLayoutMatrixStructs,
     VulkanGuardControlFlowConditions,
     VulkanPolyfillBoolVecConstruct,
+    VulkanGuardSubgroupFragmentShaders,
 
     EnumCount,
     InvalidEnum = EnumCount,
