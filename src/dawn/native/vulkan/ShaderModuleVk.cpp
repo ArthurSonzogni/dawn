@@ -379,6 +379,8 @@ ResultOrUnknownError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpi
     req.tintOptions.workarounds.disguise_transpose_matrix_multiply =
         GetDevice()->IsToggleEnabled(Toggle::VulkanDisguiseTransposeMatrixMultiply);
     req.tintOptions.workarounds.polyfill_pow = GetDevice()->IsToggleEnabled(Toggle::PolyfillPow);
+    req.tintOptions.workarounds.polyfill_bool_vec_construct =
+        GetDevice()->IsToggleEnabled(Toggle::VulkanPolyfillBoolVecConstruct);
     req.tintOptions.workarounds.fork_explicit_layout_matrix_structs =
         GetDevice()->IsToggleEnabled(Toggle::VulkanForkExplicitLayoutMatrixStructs);
 

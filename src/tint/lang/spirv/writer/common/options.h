@@ -187,6 +187,10 @@ struct Options {
         /// with a non-constant zero immediate. Works around a Mali CodeGenPrepare bug.
         bool guard_control_flow_conditions = false;
 
+        /// Set to `true` to build boolean vectors with mixed components from an integer vector.
+        /// Works around a shader compiler bug in Qualcomm's proprietary Adreno driver.
+        bool polyfill_bool_vec_construct = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -213,7 +217,8 @@ struct Options {
                      disguise_transpose_matrix_multiply,
                      polyfill_pow,
                      fork_explicit_layout_matrix_structs,
-                     guard_control_flow_conditions);
+                     guard_control_flow_conditions,
+                     polyfill_bool_vec_construct);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.
