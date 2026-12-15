@@ -127,6 +127,10 @@ struct Options {
         /// Set to `true` to collapse redundant subgroup min and max operations
         bool collapse_subgroup_min_max = false;
 
+        /// Set to `true` to disguise matrix multiplications with a transposed matrix operand.
+        /// Works around a shader compiler bug in Mesa Vulkan drivers.
+        bool disguise_transpose_matrix_multiply = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -143,7 +147,8 @@ struct Options {
                      polyfill_distance_scalar_float,
                      polyfill_saturate_as_min_max_f16,
                      cooperative_matrix_stride_is_matrix_elements,
-                     collapse_subgroup_min_max);
+                     collapse_subgroup_min_max,
+                     disguise_transpose_matrix_multiply);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.

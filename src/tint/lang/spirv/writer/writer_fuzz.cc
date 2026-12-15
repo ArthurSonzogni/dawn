@@ -87,6 +87,7 @@ struct FuzzedOptions {
     bool polyfill_length_scalar_float;
     bool polyfill_distance_scalar_float;
     bool collapse_subgroup_min_max;
+    bool disguise_transpose_matrix_multiply;
 
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(FuzzedOptions,
@@ -123,7 +124,8 @@ struct FuzzedOptions {
                  cooperative_matrix_stride_is_matrix_elements,
                  polyfill_length_scalar_float,
                  polyfill_distance_scalar_float,
-                 collapse_subgroup_min_max);
+                 collapse_subgroup_min_max,
+                 disguise_transpose_matrix_multiply);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
 };
 
@@ -345,6 +347,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     options.workarounds.cooperative_matrix_stride_is_matrix_elements =
         fuzzed_options.cooperative_matrix_stride_is_matrix_elements;
     options.workarounds.collapse_subgroup_min_max = fuzzed_options.collapse_subgroup_min_max;
+    options.workarounds.disguise_transpose_matrix_multiply =
+        fuzzed_options.disguise_transpose_matrix_multiply;
     options.multisampled_framebuffer_fetch = fuzzed_options.multisampled_framebuffer_fetch;
 
     TINT_CHECK_RESULT_UNWRAP(output, Generate(module, options));

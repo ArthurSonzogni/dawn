@@ -216,6 +216,7 @@ enum class Toggle {
     GLAllowContextOnMultiThreads,
     GLDefer,
     ShadowCopyMapWrite,
+    VulkanDisguiseTransposeMatrixMultiply,
     DisableTransientAttachment,
     AutoMapBackendBuffer,
     Limit3DTexturePotFootprintTo4GB,

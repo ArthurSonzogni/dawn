@@ -885,6 +885,11 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "to be called on any thread, even in deferral mode. "
       "This may incur a performance penalty due to the host-side copy.",
       "https://crbug.com/dawn/451928481", ToggleStage::Device}},
+    {Toggle::VulkanDisguiseTransposeMatrixMultiply,
+     {"vulkan_disguise_transpose_matrix_multiply",
+      "Disguise matrix multiplications with a transposed matrix operand to work around a "
+      "shader compiler bug in Mesa Vulkan drivers.",
+      "https://crbug.com/591811902", ToggleStage::Device}},
     {Toggle::DisableTransientAttachment,
      {"disable_transient_attachment", "Disable TextureUsage TransientAttachment usage.",
       "https://crbug.com/dawn/462620664", ToggleStage::Device}},
