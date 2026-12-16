@@ -1076,11 +1076,11 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "Polyfill pow(x, y) with exp2(y * log2(x)). Works around a shader compiler bug in "
       "Qualcomm's proprietary Adreno driver.",
       "https://crbug.com/592333142", ToggleStage::Device}},
-    {Toggle::GLLimitStorageBufferKeyLength,
-     {"gl_limit_storage_buffer_key_length",
-      "Reject shaders with storage buffer types whose estimated serialized member key length "
-      "exceeds 31 bytes to work around buffer truncation and stack buffer overflow bugs in the "
-      "PowerVR GLSL compiler.",
+    {Toggle::GLLimitMemberKeyLength,
+     {"gl_limit_member_key_length",
+      "Reject shaders with storage buffer or workgroup variable types whose estimated serialized "
+      "member key length exceeds 31 bytes to work around buffer truncation and stack buffer "
+      "overflow bugs in the PowerVR GLSL compiler.",
       "https://crbug.com/588864303", ToggleStage::Device}},
     {Toggle::VulkanForkExplicitLayoutMatrixStructs,
      {"vulkan_fork_explicit_layout_matrix_structs",

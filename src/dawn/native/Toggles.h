@@ -252,7 +252,7 @@ enum class Toggle {
     SpirvFloatControls16bit,
     VulkanPolyfillNestedAggregateConstruct,
     PolyfillPow,
-    GLLimitStorageBufferKeyLength,
+    GLLimitMemberKeyLength,
     VulkanForkExplicitLayoutMatrixStructs,
     VulkanGuardControlFlowConditions,
     VulkanPolyfillBoolVecConstruct,
