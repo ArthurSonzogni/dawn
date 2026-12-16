@@ -368,6 +368,8 @@ ResultOrError<ShaderModule::ModuleAndSpirv> ShaderModule::GetHandleAndSpirv(
         GetDevice()->IsToggleEnabled(Toggle::PolyfillBoolVecDynamicStore);
     req.tintOptions.workarounds.fork_explicit_layout_matrix_structs =
         GetDevice()->IsToggleEnabled(Toggle::VulkanForkExplicitLayoutMatrixStructs);
+    req.tintOptions.workarounds.disguise_transpose_matrix_multiply =
+        GetDevice()->IsToggleEnabled(Toggle::VulkanDisguiseTransposeMatrixMultiply);
 
     // Pass matrices to user functions by pointer on Qualcomm devices to workaround a known bug.
     // See crbug.com/tint/2045.

@@ -167,6 +167,10 @@ struct Options {
         /// with a non-constant zero immediate. Works around a Mali CodeGenPrepare bug.
         bool guard_control_flow_conditions = false;
 
+        /// Set to `true` to disguise matrix multiplications with a transposed matrix operand.
+        /// Works around a shader compiler bug in Mesa Vulkan drivers.
+        bool disguise_transpose_matrix_multiply = false;
+
         TINT_REFLECT(Workarounds,
                      polyfill_case_switch,
                      scalarize_max_min_clamp,
@@ -188,7 +192,8 @@ struct Options {
                      polyfill_bool_vec_dynamic_store,
                      guard_sample_rate_fragment_shaders,
                      fork_explicit_layout_matrix_structs,
-                     guard_control_flow_conditions);
+                     guard_control_flow_conditions,
+                     disguise_transpose_matrix_multiply);
     };
 
     /// Any options which are controlled by the presence/absence of a vulkan extension.

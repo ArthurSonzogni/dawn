@@ -97,6 +97,7 @@ struct FuzzedOptions {
     bool guard_sample_rate_fragment_shaders;
     bool fork_explicit_layout_matrix_structs;
     bool guard_control_flow_conditions;
+    bool disguise_transpose_matrix_multiply;
 
     /// Reflect the fields of this class so that it can be used by tint::ForeachField()
     TINT_REFLECT(FuzzedOptions,
@@ -139,7 +140,8 @@ struct FuzzedOptions {
                  polyfill_bool_vec_dynamic_store,
                  guard_sample_rate_fragment_shaders,
                  fork_explicit_layout_matrix_structs,
-                 guard_control_flow_conditions);
+                 guard_control_flow_conditions,
+                 disguise_transpose_matrix_multiply);
     TINT_REFLECT_HASH_CODE(FuzzedOptions);
 };
 
@@ -380,6 +382,8 @@ Result<SuccessType> IRFuzzer(core::ir::Module& module,
     options.workarounds.guard_control_flow_conditions =
         fuzzed_options.guard_control_flow_conditions;
     options.multisampled_framebuffer_fetch = fuzzed_options.multisampled_framebuffer_fetch;
+    options.workarounds.disguise_transpose_matrix_multiply =
+        fuzzed_options.disguise_transpose_matrix_multiply;
 
     // Find the next available immediate offset for the non-constant zero value if needed.
     if (fuzzed_options.guard_control_flow_conditions) {
