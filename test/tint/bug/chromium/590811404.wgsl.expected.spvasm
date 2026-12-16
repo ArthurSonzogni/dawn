@@ -55,9 +55,8 @@
  %main_inner = OpFunction %void None %9
         %inp = OpFunctionParameter %In
          %10 = OpLabel
-          %s = OpVariable %_ptr_Function_S Function
-         %29 = OpVariable %_ptr_Function_T Function
-               OpStore %s %14
+          %s = OpVariable %_ptr_Function_S Function %14
+         %29 = OpVariable %_ptr_Function_T Function %32
           %v = OpLoad %S %s None
          %16 = OpCompositeExtract %uint %v 0
          %18 = OpConvertUToF %float %16
@@ -71,7 +70,6 @@
          %26 = OpCompositeExtract %uint %v 0
          %27 = OpCompositeExtract %uint %v 0
           %t = OpCompositeConstruct %S %25 %26 %27
-               OpStore %29 %32
          %33 = OpAccessChain %_ptr_Function_S %29 %uint_0
                OpStore %33 %t None
          %35 = OpAccessChain %_ptr_Function_S %29 %uint_1
