@@ -242,6 +242,7 @@ enum class Toggle {
     VulkanPolyfillNestedAggregateConstruct,
     PolyfillPow,
     GLLimitStorageBufferKeyLength,
+    VulkanGuardSubgroupFragmentShaders,
 
     EnumCount,
     InvalidEnum = EnumCount,

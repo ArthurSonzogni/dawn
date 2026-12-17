@@ -1022,6 +1022,12 @@ static constexpr ToggleEnumAndInfoList kToggleNameAndInfoList = {{
       "exceeds 31 bytes to work around buffer truncation and stack buffer overflow bugs in the "
       "PowerVR GLSL compiler.",
       "https://crbug.com/588864303", ToggleStage::Device}},
+    {Toggle::VulkanGuardSubgroupFragmentShaders,
+     {"vulkan_guard_subgroup_fragment_shaders",
+      "Wrap fragment shaders that use subgroup operations in an always-true branch on the "
+      "fragment position to work around a shader compiler crash in Qualcomm's proprietary Adreno "
+      "Vulkan driver.",
+      "https://crbug.com/594317281", ToggleStage::Device}},
 
     // Comment to separate the }} so it is clearer what to copy-paste to add a toggle.
 }};

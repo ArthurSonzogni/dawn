@@ -1108,6 +1108,12 @@ void PhysicalDevice::SetupBackendDeviceToggles(dawn::platform::Platform* platfor
         // crbug.com/592333142: Qualcomm's shader compiler crashes on some pow() calls.
         // TODO(crbug.com/593149887): Gate this on driver version once a fixed driver is available.
         deviceToggles->Default(Toggle::PolyfillPow, true);
+
+        // crbug.com/594317281: Work around a shader compiler crash on fragment shaders with
+        // subgroup operations.
+        // TODO(https://crbug.com/595767518): Gate this on driver version once a fixed driver is
+        // available.
+        deviceToggles->Default(Toggle::VulkanGuardSubgroupFragmentShaders, true);
     }
 
     if (MayBeImaginationProprietary()) {
