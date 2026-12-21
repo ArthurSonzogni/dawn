@@ -150,7 +150,7 @@
          %56 = OpLabel
                OpBranch %18
          %55 = OpLabel
-               OpUnreachable
+               OpBranch %16
          %16 = OpLabel
          %57 = OpAccessChain %_ptr_Function_uint %tint_loop_idx %uint_0
          %60 = OpLoad %uint %57 None
