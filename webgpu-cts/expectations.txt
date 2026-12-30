@@ -236,6 +236,7 @@ crbug.com/42251115 [ android qualcomm ] webgpu:api,operation,render_pipeline,sam
 # D3D12 create command queue failed with DXGI_ERROR_DEVICE_REMOVED. Skipped because these tests likely cause downstream flakes.
 crbug.com/41491936 [ nvidia-0x2184 win10 ] webgpu:api,validation,capability_checks,* [ Skip ]
 crbug.com/41491936 [ nvidia-0x2184 win10 ] webgpu:api,validation,state,device_lost,destroy:* [ Skip ]
+crbug.com/601289554 [ intel-0x9bc5 win10 ] webgpu:api,validation,state,device_lost,destroy:queue,writeTexture,2d,uncompressed_format:* [ Skip ]
 
 # Skipped since they kill WindowsServer on Mac AMD.
 # Skipped on Mac Intel as well, because MacBook Pro AMD are dual GPU machines,
